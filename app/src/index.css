@@ -1,0 +1,161 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&display=swap');
+
+@font-face {
+  font-family: 'Geist Sans';
+  src: url('/Geist-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-black: #0A0A0A;
+    --color-white: #FFFFFF;
+    --color-gold: #C9A96E;
+    --color-surface: #F6F5F2;
+    --color-muted: #8C8A86;
+    --color-border-light: #E8E5E0;
+    --color-border-medium: #D5D0C8;
+    --color-error: #C0392B;
+    --color-success: #7D8C6A;
+    --color-sale: #C0392B;
+    --overlay-dark: rgba(10, 10, 10, 0.55);
+    --overlay-light: rgba(246, 245, 242, 0.9);
+    --shadow-card: rgba(10, 10, 10, 0.06);
+
+    --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+    --ease-in-out-smooth: cubic-bezier(0.65, 0, 0.35, 1);
+    --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    --container-max: 1440px;
+    --container-padding: clamp(24px, 5vw, 80px);
+
+    --background: 0 0% 100%;
+    --foreground: 0 0% 4%;
+    --card: 0 0% 100%;
+    --card-foreground: 0 0% 4%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 0 0% 4%;
+    --primary: 38 42% 61%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 40 14% 95%;
+    --secondary-foreground: 0 0% 4%;
+    --muted: 40 6% 53%;
+    --muted-foreground: 40 6% 53%;
+    --accent: 40 14% 95%;
+    --accent-foreground: 0 0% 4%;
+    --destructive: 4 67% 47%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 36 14% 90%;
+    --input: 36 14% 90%;
+    --ring: 38 42% 61%;
+    --radius: 0px;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    font-family: 'Geist Sans', Helvetica, Arial, sans-serif;
+    color: var(--color-black);
+    background-color: var(--color-white);
+  }
+
+  * {
+    border-color: hsl(var(--border));
+  }
+}
+
+@layer components {
+  .text-hero {
+    font-size: clamp(48px, 6.5vw, 96px);
+    line-height: 0.95;
+    letter-spacing: -0.02em;
+  }
+
+  .text-h1 {
+    font-size: clamp(36px, 4.5vw, 64px);
+    line-height: 1.0;
+    letter-spacing: -0.01em;
+  }
+
+  .text-h2 {
+    font-size: clamp(28px, 3.5vw, 48px);
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+
+  .text-h3 {
+    font-size: clamp(22px, 2.2vw, 32px);
+    line-height: 1.15;
+    letter-spacing: 0;
+  }
+
+  .text-h4 {
+    font-size: clamp(18px, 1.7vw, 24px);
+    line-height: 1.2;
+    letter-spacing: 0;
+  }
+
+  .text-body {
+    font-size: 16px;
+    line-height: 1.6;
+    letter-spacing: 0;
+  }
+
+  .text-small {
+    font-size: 14px;
+    line-height: 1.5;
+    letter-spacing: 0.01em;
+  }
+
+  .text-xsmall {
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.02em;
+  }
+
+  .container-padding {
+    padding-left: var(--container-padding);
+    padding-right: var(--container-padding);
+  }
+
+  .container-max-width {
+    max-width: var(--container-max);
+    margin-left: auto;
+    margin-right: auto;
+  }
+}
+
+@layer utilities {
+  .transition-ease-out-expo {
+    transition-timing-function: var(--ease-out-expo);
+  }
+
+  .transition-ease-in-out-smooth {
+    transition-timing-function: var(--ease-in-out-smooth);
+  }
+
+  .transition-ease-out-cubic {
+    transition-timing-function: var(--ease-out-cubic);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
