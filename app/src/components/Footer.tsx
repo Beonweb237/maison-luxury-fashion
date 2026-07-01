@@ -84,6 +84,15 @@ export default function Footer() {
           <div className="flex flex-col md:flex-row items-center justify-between gap-4">
             <p className="text-xsmall text-muted">
               &copy; {new Date().getFullYear()} MAISON. All rights reserved.
+              {' '}&mdash;{' '}
+              <a
+                href="https://www.beonweb.cm/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hover:text-gold transition-colors"
+              >
+                Powered by Beonweb
+              </a>
             </p>
             <div className="flex items-center gap-3">
               {['Visa', 'MC', 'Amex', 'PayPal', 'Apple Pay'].map((method) => (
